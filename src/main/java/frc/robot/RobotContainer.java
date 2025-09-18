@@ -46,9 +46,9 @@ public class RobotContainer {
   
   // Controllers
   public final CommandXboxController driver = new CommandXboxController(0);
-  //public final CommandXboxController specialist = new CommandXboxController(1);
-  public CommandGenericHID specialGenericHID = new CommandGenericHID(1);
-  public CommandGenericHID special2GenericHID = new CommandGenericHID(2);
+  public final CommandXboxController specialist = new CommandXboxController(1);
+  //public CommandGenericHID specialGenericHID = new CommandGenericHID(1);
+  //public CommandGenericHID special2GenericHID = new CommandGenericHID(2);
   
   //Auto Chooser
   SendableChooser<Autos.PreviewAuto> autoChooser = new SendableChooser<>();
@@ -148,12 +148,12 @@ public class RobotContainer {
  //   return new InstantCommand(Coralintake(()-> coralIn()));
   //}
   
-  special2GenericHID.button(12).and(new Trigger(coralintake::hascoral)).whileTrue(coralintake.ManualCoarlIn());
-  special2GenericHID.button(12).and(new Trigger(coralintake::hascoral).negate()).onTrue(coralintake.coralIn());
-  special2GenericHID.button(7).and(new Trigger(coralintake::hascoral)).whileTrue(coralintake.ManualAlgaeIn());
-  special2GenericHID.button(7).and(new Trigger(coralintake::hascoral).negate()).onTrue(coralintake.algaeIn());
-  specialGenericHID.button(10).and(new Trigger(coralintake::hascoral)).onTrue(coralintake.out());
-  specialGenericHID.button(10).and(new Trigger(coralintake::hascoral).negate()).whileTrue(coralintake.ManualOut());
+  //special2GenericHID.button(12).and(new Trigger(coralintake::hascoral)).whileTrue(coralintake.ManualCoarlIn());
+  specialist.rightBumper().onTrue(coralintake.coralInOrOut());
+  //special2GenericHID.button(7).and(new Trigger(coralintake::hascoral)).whileTrue(coralintake.ManualAlgaeIn());
+  specialist.leftBumper().onTrue(coralintake.algaeInOrOut());
+  //specialGenericHID.button(10).and(new Trigger(coralintake::hascoral)).onTrue(coralintake.out());
+  //specialGenericHID.button(10).and(new Trigger(coralintake::hascoral).negate()).whileTrue(coralintake.ManualOut());
 
 
 //.and(
@@ -162,23 +162,24 @@ public class RobotContainer {
 //specialist.leftBumper().and(
   //specialist.start().negate()
 //.toggleOnTrue(coralintake.algaeInOrOut());
-elevator.setDefaultCommand(elevator.joystickcontrol(interpolateJoystick(stretchJoystick(()-> special2GenericHID.getRawAxis(1), -0.94, 1.0), Constants.stickDeadband)));
-pivot.setDefaultCommand(pivot.joystickcontrol(interpolateJoystick(stretchJoystick(()-> specialGenericHID.getRawAxis(0), -0.94, 1.00), Constants.stickDeadband)));
-hang.setDefaultCommand(hang.joystickcontrol(interpolateJoystick(stretchJoystick(() -> specialGenericHID.getRawAxis(1), -0.94, 1.00), Constants.stickDeadband )));
+elevator.setDefaultCommand(elevator.joystickcontrol(interpolateJoystick(stretchJoystick(()-> specialist.getLeftY(), -0.94, 1.0), Constants.stickDeadband)));
+pivot.setDefaultCommand(pivot.joystickcontrol(interpolateJoystick(stretchJoystick(()-> specialist.getRightY(), -0.94, 1.0), Constants.stickDeadband)));
+//hang.setDefaultCommand(hang.joystickcontrol(interpolateJoystick(stretchJoystick(() -> specialGenericHID.getRawAxis(1), -0.94, 1.00), Constants.stickDeadband )));
 //specialist.x().onTrue(hang.HangControl());
-specialGenericHID.button(4).and (special2GenericHID.button(1)).onTrue(advancedCommands.l4Teleop().andThen(advancedCommands.hold()));
-specialGenericHID.button(3).and (special2GenericHID.button(1)).onTrue(advancedCommands.l3Teleop().andThen(advancedCommands.hold()));
-specialGenericHID.button(2).and(special2GenericHID.button(1)).onTrue(advancedCommands.l2Teleop().andThen(advancedCommands.hold()));
+specialist.povUp().onTrue(advancedCommands.l4Teleop().andThen(advancedCommands.hold()));
+specialist.povRight().onTrue(advancedCommands.l3Teleop().andThen(advancedCommands.hold()));
+specialist.povDown().onTrue(advancedCommands.l2Teleop().andThen(advancedCommands.hold()));
+specialist.povLeft().onTrue(advancedCommands.l1().andThen(advancedCommands.hold()));
 //specialist.povDown().and(specialist.start()).onTrue(elevator.level2().andThen(advancedCommands.hold()));
-specialGenericHID.button(6).onTrue(advancedCommands.parallelHome().andThen(advancedCommands.hold()));
+specialist.x().onTrue(advancedCommands.parallelHome().andThen(advancedCommands.hold()));
 driver.rightBumper().whileTrue(new SnaptoPose(swerve));
 driver.leftBumper().whileTrue(swerve.setCoast());
-specialGenericHID.button(12).onTrue(advancedCommands.NetAlgae().andThen(advancedCommands.hold()));
-specialGenericHID.button(8).onTrue(advancedCommands.lollypop().andThen(advancedCommands.hold()));
-specialGenericHID.button(11).onTrue(advancedCommands.processor().andThen(advancedCommands.hold()));
-special2GenericHID.button(8).onTrue(advancedCommands.algaeGround().andThen(advancedCommands.hold()));
-special2GenericHID.button(6).onTrue(advancedCommands.algaeL2().andThen(advancedCommands.hold()));
-specialGenericHID.button(7).onTrue(advancedCommands.algaeL3().andThen(advancedCommands.hold()));
+specialist.y().onTrue(advancedCommands.NetAlgae().andThen(advancedCommands.hold()));
+//specialGenericHID.button(8).onTrue(advancedCommands.lollypop().andThen(advancedCommands.hold()));
+specialist.b().onTrue(advancedCommands.processor().andThen(advancedCommands.hold()));
+specialist.a().onTrue(advancedCommands.algaeGround().andThen(advancedCommands.hold()));
+specialist.rightTrigger().onTrue(advancedCommands.algaeL2().andThen(advancedCommands.hold()));
+specialist.leftTrigger().onTrue(advancedCommands.algaeL3().andThen(advancedCommands.hold()));
 //specialist.b().onTrue(advancedCommands.AlgaeReef());
 
 driver.x().whileTrue(swerve.brake());
@@ -188,20 +189,20 @@ driver::getLeftX,
 driver::getRightX,
    true, () -> false , false));
 
-special2GenericHID.axisMagnitudeGreaterThan(1, Constants.stickDeadband).onTrue(elevator.getDefaultCommand());
-specialGenericHID.axisMagnitudeGreaterThan(0, Constants.stickDeadband).onTrue(pivot.getDefaultCommand());
+//special2GenericHID.axisMagnitudeGreaterThan(1, Constants.stickDeadband).onTrue(elevator.getDefaultCommand());
+//specialGenericHID.axisMagnitudeGreaterThan(0, Constants.stickDeadband).onTrue(pivot.getDefaultCommand());
 
 
-special2GenericHID.button(11).onTrue(new InstantCommand(() -> CommandScheduler.getInstance().cancelAll()));
-specialGenericHID.button(1).and (special2GenericHID.button(1)).onTrue(advancedCommands.coralL1().andThen(advancedCommands.hold()));
+specialist.back().onTrue(new InstantCommand(() -> CommandScheduler.getInstance().cancelAll()));
+//specialGenericHID.button(1).and (special2GenericHID.button(1)).onTrue(advancedCommands.coralL1().andThen(advancedCommands.hold()));
 
 
 //driver.leftTrigger(0.5).onTrue(chuteLEDs.setLeftChute());
 //driver.rightTrigger(0.5).onTrue(chuteLEDs.setRightChute());
 
 
-//specialist.leftBumper().and(specialist.start()).whileTrue(coralintake.ManualCoarlIn());
-//specialist.rightBumper().and(specialist.start()).whileTrue(coralintake.ManualCoarlOut());
+specialist.leftBumper().and(specialist.start()).whileTrue(coralintake.ManualCoarlIn());
+specialist.rightBumper().and(specialist.start()).whileTrue(coralintake.ManualCoarlOut());
 
 driver.leftTrigger(0.2).whileTrue(new SnapToAngle(swerve));
 
