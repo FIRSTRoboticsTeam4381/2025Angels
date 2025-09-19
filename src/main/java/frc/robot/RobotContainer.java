@@ -189,8 +189,8 @@ driver::getLeftX,
 driver::getRightX,
    true, () -> false , false));
 
-//special2GenericHID.axisMagnitudeGreaterThan(1, Constants.stickDeadband).onTrue(elevator.getDefaultCommand());
-//specialGenericHID.axisMagnitudeGreaterThan(0, Constants.stickDeadband).onTrue(pivot.getDefaultCommand());
+specialist.axisMagnitudeGreaterThan(1, Constants.stickDeadband).onTrue(elevator.getDefaultCommand());
+specialist.axisMagnitudeGreaterThan(5, Constants.stickDeadband).onTrue(pivot.getDefaultCommand());
 
 
 specialist.back().onTrue(new InstantCommand(() -> CommandScheduler.getInstance().cancelAll()));
